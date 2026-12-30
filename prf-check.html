@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>パスキーの動作確認 | タスクメモ</title>
+  </head>
+  <body>
+    <main>
+      <h1>パスキーの動作確認</h1>
+      <p>
+        同じパスキーから毎回同じ値が出るかを確かめます。表示する「照合値」は元に戻せない要約で、結果はこのブラウザの中にだけ残ります。
+      </p>
+      <p id="support" role="status"></p>
+      <section>
+        <h2>1. 確認用のパスキーを作る</h2>
+        <label>端末の名前 <input id="device" maxlength="20" placeholder="Mac / Android" /></label>
+        <button id="create">パスキーを作る</button>
+      </section>
+      <section>
+        <h2>2. 値を取り出す</h2>
+        <p>何度か押し、ブラウザや端末の再起動後にも試してください。</p>
+        <button id="get">パスキーで確認する</button>
+      </section>
+      <p id="message" role="alert"></p>
+      <section>
+        <h2>記録</h2>
+        <p id="verdict"></p>
+        <ol id="log"></ol>
+        <button id="copy">記録をコピー</button>
+        <button id="clear">記録を消す</button>
+      </section>
+    </main>
+    <script type="module" src="/src/check/main.ts"></script>
+  </body>
+</html>

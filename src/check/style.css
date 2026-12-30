@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.7;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1 {
+  font-size: 1.4rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin-top: 2rem;
+}
+input,
+button {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  margin: 0.25rem 0.25rem 0.25rem 0;
+}
+label {
+  display: block;
+}
+#log li {
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+#verdict,
+#message {
+  font-weight: 600;
+}

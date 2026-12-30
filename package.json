@@ -1,0 +1,19 @@
+{
+  "name": "task-memo",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "oxlint": "^1.100.0",
+    "typescript": "~6.0.2",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}
