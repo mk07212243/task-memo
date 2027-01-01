@@ -8,6 +8,7 @@ const policy = [
   "script-src 'self' https://apis.google.com",
   "style-src 'self'",
   "img-src 'self' data:",
+  "manifest-src 'self'",
   "connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://apis.google.com",
   'frame-src https://task-memo-d7a78.firebaseapp.com',
   "base-uri 'none'",
