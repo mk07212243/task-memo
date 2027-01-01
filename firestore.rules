@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// OWNER_UID は本人の UID に置き換えてから Firebase コンソールに貼る。
+// アプリの初回設定画面に、置き換え済みのものが表示される。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid && uid == 'OWNER_UID';
+    }
+    // 金庫の目印は作成だけ許可し、上書きと削除を防ぐ
+    match /users/{uid}/vault/main {
+      allow read, create: if isOwner(uid);
+    }
+    match /users/{uid}/keys/{keyId} {
+      allow read, write: if isOwner(uid);
+    }
+    match /users/{uid}/tasks/{taskId} {
+      allow read, write: if isOwner(uid);
+    }
+  }
+}

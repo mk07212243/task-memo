@@ -1,0 +1,189 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f6f3, #191a1c);
+  --card: light-dark(#fff, #242629);
+  --line: light-dark(#d9d9d2, #3b3e43);
+  --text: light-dark(#22242a, #e9e9e6);
+  --muted: light-dark(#62656d, #a5a8ae);
+  --accent: light-dark(#1f5f8b, #8cc4ec);
+  --on-accent: light-dark(#fff, #10202c);
+  --danger: light-dark(#a82a22, #ff9d94);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#root {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 4rem;
+}
+h1 {
+  font-size: 1.2rem;
+  margin: 0.25rem 0;
+}
+h2 {
+  font-size: 1.05rem;
+  margin: 1.75rem 0 0.5rem;
+}
+h3 {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 1rem 0 0.25rem;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 0 0.8rem;
+}
+button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+button.danger {
+  color: var(--danger);
+}
+button.icon {
+  border: 0;
+  background: none;
+  min-width: 44px;
+  padding: 0;
+  color: var(--muted);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.stack {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+.stack > form,
+.stack > .row,
+.stack > pre {
+  width: 100%;
+}
+.stack p {
+  margin: 0;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+pre,
+.code {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+pre {
+  overflow-x: auto;
+  font-size: 0.8rem;
+  margin: 0;
+}
+.code {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.add {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bg);
+  padding: 0.5rem 0;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.task {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.25rem 0.15rem 0.75rem;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+}
+.line input[type='checkbox'] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  field-sizing: content;
+  resize: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.35rem 0.25rem;
+}
+.done .text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.subtasks {
+  margin-left: 1.9rem;
+  font-size: 0.95rem;
+}
+.panel {
+  padding: 0.5rem 0.5rem 0.6rem 0;
+}
+summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  color: var(--muted);
+}

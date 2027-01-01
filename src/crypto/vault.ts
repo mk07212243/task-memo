@@ -1,12 +1,12 @@
 // 暗号の中核。ブラウザ標準の Web Crypto だけを使う。
 //
 // データ鍵: ランダムな 256 bit。タスクはすべてこの鍵で暗号化する。
-// 包み    : データ鍵を、パスキーの PRF 値・復旧コード・端末追加コードのどれかから
+// 包み    : データ鍵を、パスキーの PRF 値か復旧コードから
 //           導いた鍵で暗号化したもの。同期先に置くのは包みと暗号文だけ。
 import { fromBase64Url, randomBytes, toBase64Url, utf8, type Bytes } from './bytes.ts'
 
 export type Sealed = { v: 1; iv: string; ct: string }
-export type WrapKind = 'passkey' | 'recovery' | 'pairing'
+export type WrapKind = 'passkey' | 'recovery'
 export type WrappedKey = Sealed & { kind: WrapKind; id: string; salt: string }
 
 const DATA_KEY_BYTES = 32

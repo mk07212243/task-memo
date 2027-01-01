@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { randomBytes } from './bytes.ts'
-import {
-  codeToSecret,
-  generatePairingCode,
-  generateRecoveryCode,
-  PAIRING_CODE_LENGTH,
-  RECOVERY_CODE_LENGTH,
-} from './code.ts'
+import { codeToSecret, generateRecoveryCode } from './code.ts'
 import {
   decryptRecord,
   encryptRecord,
@@ -25,7 +19,7 @@ describe('データ鍵の包み', () => {
     const code = generateRecoveryCode()
     const mac = randomBytes(32)
     const android = randomBytes(32)
-    const recovery = codeToSecret(code, RECOVERY_CODE_LENGTH)
+    const recovery = codeToSecret(code)
     const wraps = [
       [await wrapDataKey(raw, mac, 'passkey', 'mac'), mac],
       [await wrapDataKey(raw, android, 'passkey', 'android'), android],
@@ -69,22 +63,22 @@ describe('記録の暗号化', () => {
   })
 })
 
-describe('コード', () => {
+describe('復旧コード', () => {
+  const code = '0123-4567-89AB-CDEF-GHJK-MNPQ-RSTV-1111'
+
   it('入力の揺れを吸収する', () => {
-    const expected = codeToSecret('0123-4567-89AB-CDEF-1111', PAIRING_CODE_LENGTH)
-    expect(codeToSecret(' o123 4567 89ab cdef iIlL', PAIRING_CODE_LENGTH)).toEqual(expected)
-    expect(codeToSecret('0123ー4567ー89ABーCDEFー1111', PAIRING_CODE_LENGTH)).toEqual(
-      expected,
-    )
+    const expected = codeToSecret(code)
+    expect(codeToSecret(' o123 4567 89ab cdef ghjk mnpq rstv iIlL')).toEqual(expected)
+    expect(codeToSecret(code.replaceAll('-', 'ー'))).toEqual(expected)
+    expect(codeToSecret(code.replace('0123', '0123'))).toEqual(expected)
   })
 
   it('長さ違いと使えない文字を断る', () => {
-    expect(() => codeToSecret('ABC', RECOVERY_CODE_LENGTH)).toThrow()
-    expect(() => codeToSecret('U'.repeat(20), PAIRING_CODE_LENGTH)).toThrow()
+    expect(() => codeToSecret('ABC')).toThrow()
+    expect(() => codeToSecret('U'.repeat(32))).toThrow()
   })
 
   it('生成したコードをそのまま読める', () => {
-    expect(codeToSecret(generateRecoveryCode(), RECOVERY_CODE_LENGTH)).toHaveLength(32)
-    expect(codeToSecret(generatePairingCode(), PAIRING_CODE_LENGTH)).toHaveLength(20)
+    expect(codeToSecret(generateRecoveryCode())).toHaveLength(32)
   })
 })
